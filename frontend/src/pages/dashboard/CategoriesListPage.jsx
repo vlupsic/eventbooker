@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { categoriesApi } from "../../services/api.js";
+import { categoriesApi } from "../../services/categories.js";
 import Pagination from "../../components/common/Pagination.jsx";
 
 export default function CategoriesListPage() {

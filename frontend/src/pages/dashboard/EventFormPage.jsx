@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
-import { categoriesApi, eventsApi } from "../../services/api.js";
+import { categoriesApi} from "../../services/categories.js";
+import { eventsApi} from "../../services/events.js";
 import { useNavigate, useParams } from "react-router-dom";
 
 export default function EventFormPage() {

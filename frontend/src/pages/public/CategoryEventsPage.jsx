@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
-import { eventsApi } from "../../services/api.js";
+import { eventsApi } from "../../services/events.js";
 import EventCard from "../../components/common/EventCard.jsx";
 import Pagination from "../../components/common/Pagination.jsx";
 

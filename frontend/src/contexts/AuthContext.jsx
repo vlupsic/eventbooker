@@ -1,46 +1,31 @@
-import React, { createContext, useContext, useEffect, useMemo, useState } from "react";
-import { authApi } from "../services/auth.js";
+import { useCallback, useEffect, useState } from 'react';
+import { authApi } from '../services/auth.js';
+import { AuthContext } from './AuthContextInstance.js';
 
-const AuthContext = createContext(null);
+export default function AuthProvider({ children }) {
+  const [user, setUser] = useState(null);
+  const [ready, setReady] = useState(false);
 
-export function AuthProvider({ children }) {
-  const [user, setUser] = useState(null); // { id, email, name, role: 'admin'|'event_creator', status }
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    if (!token) {
-      setLoading(false);
-      return;
-    }
-    authApi
-      .me()
-      .then((u) => setUser(u))
-      .catch(() => {
-        localStorage.removeItem("token");
-        setUser(null);
-      })
-      .finally(() => setLoading(false));
+  const refresh = useCallback(async () => {
+    try { setUser(await authApi.me()); } catch { setUser(null); } finally { setReady(true); }
   }, []);
 
+  useEffect(() => { refresh(); }, [refresh]);
+
   const login = async (email, password) => {
-    const { token, user: u } = await authApi.login(email, password);
-    localStorage.setItem("token", token);
+    const u = await authApi.login(email, password);
     setUser(u);
     return u;
   };
 
-  const logout = () => {
-    localStorage.removeItem("token");
+  const logout = async () => {
+    await authApi.logout();
     setUser(null);
   };
 
-  const value = useMemo(() => ({ user, setUser, login, logout, loading }), [user, loading]);
-  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
-}
-
-export function useAuth() {
-  const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error("useAuth must be used within AuthProvider");
-  return ctx;
+  return (
+    <AuthContext.Provider value={{ user, ready, login, logout, refresh }}>
+      {children}
+    </AuthContext.Provider>
+  );
 }

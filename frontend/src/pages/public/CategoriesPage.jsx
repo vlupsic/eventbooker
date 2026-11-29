@@ -1,12 +1,14 @@
 import React, { useEffect, useState } from "react";
-import { categoriesApi } from "../../services/api.js";
+import { publicApi } from "../../services/public.js";
 import { Link } from "react-router-dom";
 
 export default function CategoriesPage() {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    categoriesApi.list().then((res) => setItems(res.items || res)).catch(() => setItems([]));
+    publicApi.categories()
+      .then((arr) => setItems(arr || []))
+      .catch(() => setItems([]));
   }, []);
 
   return (

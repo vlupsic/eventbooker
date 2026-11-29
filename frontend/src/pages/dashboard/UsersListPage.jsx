@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { usersApi } from "../../services/api.js";
+import { usersApi } from "../../services/users.js";
 import Pagination from "../../components/common/Pagination.jsx";
 
 export default function UsersListPage() {

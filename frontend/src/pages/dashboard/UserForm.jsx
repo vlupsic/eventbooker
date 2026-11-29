@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { usersApi } from "../../services/api.js";
+import { usersApi } from "../../services/users.js";
 import { useNavigate, useParams } from "react-router-dom";
 
 export default function UserForm() {

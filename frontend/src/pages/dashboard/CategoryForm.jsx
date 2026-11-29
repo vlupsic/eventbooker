@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { categoriesApi } from "../../services/api.js";
+import { categoriesApi } from "../../services/categories.js";
 import { useNavigate, useParams } from "react-router-dom";
 
 export default function CategoryForm() {

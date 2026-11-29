@@ -1,12 +1,12 @@
 import React, { useEffect, useState } from "react";
-import { eventsApi } from "../../services/api.js";
+import { publicApi } from "../../services/public.js";
 import { Link } from "react-router-dom";
 
 export default function ReactionWidget() {
   const [items, setItems] = useState([]);
 
   useEffect(() => {
-    eventsApi.topReactions().then(setItems).catch(() => setItems([]));
+    publicApi.mostReacted().then(setItems).catch(() => setItems([]));
   }, []);
 
   return (
